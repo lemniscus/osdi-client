@@ -15,7 +15,7 @@ class DonationSyncState implements SyncStateInterface {
   private ?LocalObjectInterface $localObject = NULL;
   private ?RemoteObjectInterface $remoteObject = NULL;
 
-  public function __construct(int $id = NULL) {
+  public function __construct(?int $id = NULL) {
     $this->id = $id;
   }
 

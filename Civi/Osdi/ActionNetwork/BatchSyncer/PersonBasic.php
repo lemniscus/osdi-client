@@ -27,7 +27,7 @@ class PersonBasic implements BatchSyncerInterface {
     $this->singleSyncer = $singleSyncer;
   }
 
-  public function __construct(SingleSyncerInterface $singleSyncer = NULL) {
+  public function __construct(?SingleSyncerInterface $singleSyncer = NULL) {
     $this->singleSyncer = $singleSyncer;
   }
 

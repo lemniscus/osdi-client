@@ -5,7 +5,7 @@ namespace OsdiClient\ActionNetwork;
 use Civi;
 use GuzzleHttp\Client;
 use Jsor;
-use Jsor\HalClient\HttpClient\Guzzle6HttpClient;
+use Jsor\HalClient\HttpClient\Guzzle7HttpClient;
 
 class TestUtils {
 
@@ -15,7 +15,7 @@ class TestUtils {
     //    $client = new Jsor\HalClient\HalClient(
     //      'https://actionnetwork.org/api/v2/', new CRM_OSDI_FixtureHttpClient());
 
-    $httpClient = new Guzzle6HttpClient(new Client(['timeout' => 7]));
+    $httpClient = new Guzzle7HttpClient(new Client(['timeout' => 7]));
     $client = new Jsor\HalClient\HalClient($syncProfile['entry_point'], $httpClient);
 
     $container = \Civi\OsdiClient::containerWithDefaultSyncProfile(TRUE);

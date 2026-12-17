@@ -1,7 +1,9 @@
 {
     "require": {
-        "jsor/hal-client": "^3.6",
-        "guzzlehttp/guzzle": "^5.0||^6.0||^7.0",
-        "php": "~8.1"
+        "jsor/hal-client": "^4.0",
+        "php": "~8.3"
+    },
+    "replace": {
+        "guzzlehttp/psr7": "*"
     }
 }

@@ -232,7 +232,7 @@ class DonationBasicTest extends PHPUnit\Framework\TestCase implements
 
     $orderParams = [
       'receive_date' => $params['receive_date'],
-      'financial_type_id' => 1,
+      'financial_type_id' => 'Donation',
       'contact_id' => $params['contactId'],
       'total_amount' => $params['total_amount'],
     ];

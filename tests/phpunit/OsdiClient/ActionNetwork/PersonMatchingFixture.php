@@ -77,7 +77,7 @@ class PersonMatchingFixture {
   public static function civiApi4CreateContact(
     string $firstName,
     string $lastName,
-    string $emailAddress = NULL
+    ?string $emailAddress = NULL
   ): \Civi\Api4\Generic\Result {
     $apiCreateParams = [
       'values' => [
@@ -252,7 +252,7 @@ class PersonMatchingFixture {
     return [$savedRemotePerson, $idsOfContactsWithSameEmailAndSameName];
   }
 
-  public static function saveNewUniqueLocalPerson(string $name = NULL): CrudObjectInterface {
+  public static function saveNewUniqueLocalPerson(?string $name = NULL): CrudObjectInterface {
     /** @var \Civi\Osdi\LocalObject\PersonBasic $localPerson */
     $localPerson = OsdiClient::container()->make('LocalObject', 'Person');
     $localPerson->firstName->set($name ?? 'OSDI');
@@ -261,7 +261,7 @@ class PersonMatchingFixture {
     return $localPerson->save();
   }
 
-  public static function saveNewUniqueRemotePerson(string $name = NULL): RemoteObjectInterface {
+  public static function saveNewUniqueRemotePerson(?string $name = NULL): RemoteObjectInterface {
     /** @var \Civi\Osdi\ActionNetwork\Object\Person $remotePerson */
     $remotePerson = OsdiClient::container()->make('OsdiObject', 'osdi:people');
     $remotePerson->givenName->set($name ?? 'OSDI');

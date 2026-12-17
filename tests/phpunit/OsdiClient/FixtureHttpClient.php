@@ -11,7 +11,7 @@ class FixtureHttpClient implements HttpClientInterface {
   private $homunculus;
 
   public function __construct() {
-    $this->homunculus = new \Jsor\HalClient\HttpClient\Guzzle6HttpClient();
+    $this->homunculus = new \Jsor\HalClient\HttpClient\Guzzle7HttpClient();
   }
 
   public static function resetHistory() {
@@ -52,7 +52,7 @@ class FixtureHttpClient implements HttpClientInterface {
     $persistableResponse = $this->freezeResponse($rawResponse);
     $recordToWrite = $history;
     array_push($recordToWrite, json_encode($persistableResponse));
-    file_put_contents($cacheFile, implode($recordToWrite, "\n"));
+    file_put_contents($cacheFile, implode("\n", $recordToWrite));
 
     return $this->thawResponse($persistableResponse);
   }

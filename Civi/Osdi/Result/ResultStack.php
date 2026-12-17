@@ -18,7 +18,7 @@ class ResultStack extends \ArrayIterator implements \Iterator {
 
   private int $position = 0;
 
-  public function __construct(ResultInterface $firstItem = NULL) {
+  public function __construct(?ResultInterface $firstItem = NULL) {
     if ($firstItem) {
       $this->push($firstItem);
     }

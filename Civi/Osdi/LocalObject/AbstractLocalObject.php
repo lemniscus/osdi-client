@@ -18,7 +18,7 @@ abstract class AbstractLocalObject implements LocalObjectInterface {
 
   protected bool $_isInitialized = FALSE;
 
-  public function __construct(int $idValue = NULL) {
+  public function __construct(?int $idValue = NULL) {
     $this->initializeFields($idValue);
   }
 

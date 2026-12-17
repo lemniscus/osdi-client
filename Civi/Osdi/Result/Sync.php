@@ -28,8 +28,8 @@ class Sync extends AbstractResult implements \Civi\Osdi\ResultInterface {
 
   public function __construct
   (
-    LocalObjectInterface $localObject = NULL,
-    RemoteObjectInterface $remoteObject = NULL,
+    ?LocalObjectInterface $localObject = NULL,
+    ?RemoteObjectInterface $remoteObject = NULL,
     $statusCode = NULL,
     $statusMessage = NULL,
     $state = NULL,

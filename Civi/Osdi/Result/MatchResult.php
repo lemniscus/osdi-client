@@ -31,10 +31,10 @@ class MatchResult extends AbstractResult implements \Civi\Osdi\ResultInterface {
   protected ?string $origin;
 
   public function __construct(string $origin,
-                              LocalObjectInterface $localObject = NULL,
-                              RemoteObjectInterface $remoteObject = NULL,
-                              string $statusCode = NULL,
-                              string $message = NULL,
+                              ?LocalObjectInterface $localObject = NULL,
+                              ?RemoteObjectInterface $remoteObject = NULL,
+                              ?string $statusCode = NULL,
+                              ?string $message = NULL,
                               $context = NULL) {
     if (!in_array($origin, [self::ORIGIN_LOCAL, self::ORIGIN_REMOTE])) {
       throw new InvalidArgumentException('Invalid origin parameter given to '

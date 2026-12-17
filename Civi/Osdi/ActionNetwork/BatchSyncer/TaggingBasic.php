@@ -17,7 +17,7 @@ class TaggingBasic implements BatchSyncerInterface {
 
   private ?SingleSyncerInterface $singleSyncer;
 
-  public function __construct(SingleSyncerInterface $singleSyncer = NULL) {
+  public function __construct(?SingleSyncerInterface $singleSyncer = NULL) {
     $this->singleSyncer = $singleSyncer;
   }
 

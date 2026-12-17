@@ -131,7 +131,7 @@ class Tagging extends AbstractRemoteObject implements RemoteObjectInterface {
     return "$tagUrl/taggings";
   }
 
-  public function load(HalResource $resource = NULL): self {
+  public function load(?HalResource $resource = NULL): self {
     parent::load($resource);
     $this->updateReferencedObjectsFromFields();
     return $this;

@@ -5,7 +5,7 @@ namespace Civi\Osdi;
 use Civi\Osdi\Exception\InvalidArgumentException;
 use CRM_OSDI_BAO_SyncProfile;
 use GuzzleHttp\Client;
-use Jsor\HalClient\HttpClient\Guzzle6HttpClient;
+use Jsor\HalClient\HttpClient\Guzzle7HttpClient;
 
 class Container {
 
@@ -76,7 +76,7 @@ class Container {
   /**
    * @param \CRM_OSDI_BAO_SyncProfile|null $syncProfile
    */
-  public function __construct(CRM_OSDI_BAO_SyncProfile $syncProfile = NULL) {
+  public function __construct(?CRM_OSDI_BAO_SyncProfile $syncProfile = NULL) {
     $this->syncProfile = $syncProfile;
   }
 
@@ -163,7 +163,7 @@ class Container {
   }
 
   private function getDefaultHalClient(): \Jsor\HalClient\HalClient {
-    $httpClient = new Guzzle6HttpClient(new Client(['timeout' => 27]));
+    $httpClient = new Guzzle7HttpClient(new Client(['timeout' => 27]));
     return new \Jsor\HalClient\HalClient(
       $this->syncProfile->entry_point, $httpClient);
   }

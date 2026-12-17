@@ -20,8 +20,8 @@ class LocalRemotePair {
   private array $vars = [];
 
   public function __construct(
-      LocalObjectInterface $localObject = NULL,
-    RemoteObjectInterface $remoteObject = NULL
+    ?LocalObjectInterface $localObject = NULL,
+    ?RemoteObjectInterface $remoteObject = NULL
   ) {
     $this->localObject = $localObject;
     $this->remoteObject = $remoteObject;

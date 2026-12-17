@@ -23,6 +23,11 @@ class DonationBasicTest extends \PHPUnit\Framework\TestCase implements
 
   use DonationHelperTrait;
 
+  /**
+   * @var \Civi\Osdi\ActionNetwork\Mapper\DonationBasic
+   */
+  private DonationBasicMapper $mapper;
+
   public function setUpHeadless(): \Civi\Test\CiviEnvBuilder {
     return \Civi\Test::headless()->installMe(__DIR__)->apply();
   }
@@ -115,17 +120,23 @@ class DonationBasicTest extends \PHPUnit\Framework\TestCase implements
     $personPair = $this->createInSyncPerson();
     $contactId = $personPair->getLocalObject()->getId();
     // Create a local Contribution.
+    $priceFieldId = \CRM_Utils_Array::find(
+      \Civi::entity('LineItem')->getOptions('price_field_id'),
+      ['name' => 'contribution_amount'])['id'];
+    $priceFieldValueId = \CRM_Utils_Array::find(
+      \Civi::entity('LineItem')->getOptions('price_field_value_id'),
+      ['name' => 'contribution_amount'])['id'];
     $contributionId = civicrm_api3('Order', 'create', [
       'contact_id' => $contactId,
-      'financial_type_id' => 1, // donation
+      'financial_type_id' => 'Donation',
       'total_amount' => '1.23',
       'receive_date' => '2022-03-04',
       'line_items' => [
         [
           'line_item' => [[
             'line_total' => '1.23',
-            'price_field_id' => 1,
-            'price_field_value_id' => 1,
+            'price_field_id' => $priceFieldId,
+            'price_field_value_id' => $priceFieldValueId,
           ]]
         ]
       ],

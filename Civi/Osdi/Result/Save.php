@@ -31,8 +31,8 @@ class Save extends AbstractResult implements \Civi\Osdi\ResultInterface {
    * @param mixed $context
    */
   public function __construct($returnedObject = NULL,
-                              string $statusCode = NULL,
-                              string $statusMessage = NULL,
+                              ?string $statusCode = NULL,
+                              ?string $statusMessage = NULL,
                               $context = NULL) {
     $this->returnedObject = $returnedObject;
     $this->statusCode = $statusCode;

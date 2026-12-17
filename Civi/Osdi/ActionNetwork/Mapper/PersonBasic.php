@@ -43,7 +43,7 @@ class PersonBasic implements MapperInterface {
 
   public function mapLocalToRemote(
     LocalObjectInterface $localPerson,
-    RemoteObjectInterface $remotePerson = NULL
+    ?RemoteObjectInterface $remotePerson = NULL
   ): RemotePerson {
 
     $l = $localPerson->loadOnce();
@@ -70,7 +70,7 @@ class PersonBasic implements MapperInterface {
 
   public function mapRemoteToLocal(
     RemoteObjectInterface $remotePerson,
-    LocalObjectInterface $localPerson = NULL
+    ?LocalObjectInterface $localPerson = NULL
   ): LocalObjectInterface {
 
     $localPerson = $localPerson ??

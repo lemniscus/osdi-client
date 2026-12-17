@@ -27,7 +27,7 @@ class TagBasic extends AbstractSingleSyncer implements SingleSyncerInterface {
 
   public function getSavedMatch(
     LocalRemotePair $pair,
-    int $syncProfileId = NULL
+    ?int $syncProfileId = NULL
   ): ?LocalRemotePair {
     $side = $pair->isOriginLocal() ? 'local' : 'remote';
     $objectId = $pair->getOriginObject()->getId();

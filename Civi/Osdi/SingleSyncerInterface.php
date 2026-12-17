@@ -68,8 +68,8 @@ interface SingleSyncerInterface {
    * Package the given local and remote objects as a LocalRemotePair.
    */
   public function toLocalRemotePair(
-    LocalObjectInterface $localObject = NULL,
-    RemoteObjectInterface $remoteObject = NULL
+    ?LocalObjectInterface $localObject = NULL,
+    ?RemoteObjectInterface $remoteObject = NULL
   ): LocalRemotePair;
 
 }

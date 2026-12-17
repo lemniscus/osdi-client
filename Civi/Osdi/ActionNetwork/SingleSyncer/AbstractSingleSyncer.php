@@ -208,8 +208,8 @@ abstract class AbstractSingleSyncer implements \Civi\Osdi\SingleSyncerInterface 
   }
 
   public function toLocalRemotePair(
-    LocalObjectInterface $localObject = NULL,
-    RemoteObjectInterface $remoteObject = NULL
+    ?LocalObjectInterface $localObject = NULL,
+    ?RemoteObjectInterface $remoteObject = NULL
   ): LocalRemotePair {
     $pair = new LocalRemotePair($localObject, $remoteObject);
     return $pair;

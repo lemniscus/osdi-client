@@ -5,8 +5,8 @@ A lightweight PHP client for consuming and manipulating
 [Hypertext Application Language (HAL)](https://tools.ietf.org/html/draft-kelly-json-hal)
 resources.
 
-[![Build Status](https://travis-ci.org/jsor/hal-client.svg?branch=master)](http://travis-ci.org/jsor/hal-client?branch=master)
-[![Coverage Status](https://coveralls.io/repos/jsor/hal-client/badge.svg?branch=master&service=github)](https://coveralls.io/github/jsor/hal-client?branch=master)
+[![Build Status](https://github.com/jsor/hal-client/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jsor/hal-client/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/jsor/hal-client/badge.svg?branch=main&service=github)](https://coveralls.io/github/jsor/hal-client?branch=main)
 
 * [Installation](#installation)
 * [Usage](#usage)
@@ -31,10 +31,10 @@ implementation which can handle [PSR-7](http://www.php-fig.org/psr/psr-7/)
 requests and responses.
 
 To use the default implementations shipped with this library, you need to
-install Guzzle 7, 6 or 5.
+install Guzzle 7.
 
 ```bash
-composer require guzzlehttp/guzzle:"^5.0||^6.0||^7.0"
+composer require guzzlehttp/guzzle:"^7.0"
 ```
 
 Usage
@@ -138,5 +138,5 @@ $changedDocument->delete();
 License
 -------
 
-Copyright (c) 2015-2021 Jan Sorgalla.
-Released under the [MIT License](https://github.com/jsor/hal-client/blob/master/LICENSE).
+Copyright (c) 2015-2026 Jan Sorgalla.
+Released under the [MIT License](LICENSE).

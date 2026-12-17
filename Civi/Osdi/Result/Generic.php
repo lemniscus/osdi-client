@@ -8,7 +8,7 @@ class Generic extends AbstractResult implements \Civi\Osdi\ResultInterface {
 
   const ERROR = 'error';
 
-  public function __construct(string $type = NULL) {
+  public function __construct(?string $type = NULL) {
     $this->type = $type ?? static::class;
     parent::__construct();
   }

@@ -10,10 +10,10 @@ interface MapperInterface {
 
   /*public function mapRemoteToLocal(
     RemoteObjectInterface $remotePerson,
-    LocalObjectInterface $localPerson = NULL): LocalObjectInterface;
+    ?LocalObjectInterface $localPerson = NULL): LocalObjectInterface;
 
   public function mapLocalToRemote(
     LocalObjectInterface $localPerson,
-    RemoteObjectInterface $remotePerson = NULL): RemoteObjectInterface;*/
+    ?RemoteObjectInterface $remotePerson = NULL): RemoteObjectInterface;*/
 
 }

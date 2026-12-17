@@ -87,7 +87,7 @@ class DonationBasic implements MapperInterface {
    */
   public function mapLocalToRemote(
     LocalObjectInterface $localDonation,
-    RemoteObjectInterface $remoteDonation = NULL
+    ?RemoteObjectInterface $remoteDonation = NULL
   ): RemoteObjectInterface {
     $localDonation->loadOnce();
     $remoteDonation = $remoteDonation ?? OsdiClient::container()->make(
@@ -121,7 +121,7 @@ class DonationBasic implements MapperInterface {
    */
   public function mapRemoteToLocal(
     RemoteObjectInterface $remoteDonation,
-    LocalObjectInterface $localDonation = NULL
+    ?LocalObjectInterface $localDonation = NULL
   ): LocalObjectInterface {
     $container = OsdiClient::container();
 

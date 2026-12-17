@@ -191,8 +191,8 @@ class UniqueEmailOrFirstLastEmail extends AbstractMatcher implements MatcherInte
 
   private function getCiviContactsBy(
     string $email,
-    string $firstName = NULL,
-    string $lastName = NULL
+    ?string $firstName = NULL,
+    ?string $lastName = NULL
   ): \Civi\Api4\Generic\Result {
     $apiParams = [
       'checkPermissions' => FALSE,

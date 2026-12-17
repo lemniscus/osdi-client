@@ -150,7 +150,7 @@ abstract class AbstractRemoteObject implements RemoteObjectInterface {
     return $this->_id;
   }
 
-  public function load(HalResource $resource = NULL): self {
+  public function load(?HalResource $resource = NULL): self {
     if (is_null($resource)) {
       if ($this->getUrlForRead()) {
         /** @var \Jsor\HalClient\HalResource $resource */
